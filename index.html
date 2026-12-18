@@ -92,7 +92,8 @@ const imgs=[
   ['ath-gin-fizz','Gin Fizz'],
   ['ath-happy-hour','Happy Hour'],
   ['ath-watermelon-smash','Watermelon Smash'],
-  ['ath-blue-moon','Blue Moon']
+  ['ath-blue-moon','Blue Moon'],
+  ['ath-dark-and-stormy','Dark and Stormy']
 ];
 const $=i=>document.getElementById(i),d=$('d'),t=$('t');let cur=0;
 $('g').innerHTML=imgs.map((m,i)=>`<button data-i="${i}" aria-label="${m[1]}"><img loading="lazy" src="img/${m[0]}-thumb.jpg" srcset="img/${m[0]}-thumb.jpg 600w, img/${m[0]}.jpg 1800w" sizes="(max-width:700px) 100vw, 760px" alt="${m[1]}"><span class="nm">${m[1]}</span></button>`).join('');
