@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>K. Paintings</title>
-<meta name="claude:search" content="A minimal portfolio website for a painter. A narrow cream-white column on the left holds a plain text menu (About, Works, Contact) and the rest of the screen is filled edge to edge with a close-up of one painting; each visit alternates between a cream look with white surf texture and a pink look with dark green and pink shapes. Works lists series such as Private gallery, each opening a single column of paintings that enlarge full screen; About and Contact are short text pages.">
+<meta name="claude:search" content="A minimal portfolio website for a painter. A narrow cream-white column on the left holds a plain text menu (About, Works, Contact) and the rest of the screen is filled edge to edge with a close-up of one painting; each visit alternates between a cream look with white surf texture and a pink look with dark green and pink shapes. Works lists series such as Private gallery and Online gallery, each opening a single column of paintings that enlarge full screen; About and Contact are short text pages.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Cormorant+Garamond:ital,wght@1,500&family=Space+Mono&display=swap" rel="stylesheet">
 <style>
@@ -29,7 +29,7 @@ main{min-height:100vh;background:#dedbd1;color:#2b2924;font:16px/1.7 "Space Mono
 .page{padding:48px clamp(20px,5vw,72px);max-width:760px}
 .page p{margin:0 0 1em}
 .note{color:var(--mute);font-size:13px}
-#private-gallery{padding:48px clamp(20px,4vw,56px)}
+#works{padding:48px clamp(20px,4vw,56px)}
 .grid{display:flex;flex-direction:column;align-items:center;gap:clamp(48px,8vh,96px);padding-block:24px}
 .grid button{all:unset;cursor:zoom-in;display:block;width:fit-content;max-width:min(100%,760px)}
 .grid button:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
@@ -52,7 +52,7 @@ dialog svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.3;fill:none
   .lbl{display:none}
   .logo{font-size:60px;margin:0 auto 0 0}
   #home img{height:calc(100svh - 70px)}
-  .page,#private-gallery{padding:24px 20px}
+  .page,#works{padding:24px 20px}
 }
 </style>
 <script>
@@ -67,6 +67,7 @@ document.documentElement.dataset.look=looks[i];}
   <a href="#about">About</a>
   <span class="lbl">Works</span>
   <a class="sub" href="#private-gallery">Private gallery</a>
+  <a class="sub" href="#online-gallery">Online gallery</a>
   <a href="#contact">Contact</a>
 </nav>
 <main>
@@ -75,7 +76,7 @@ document.documentElement.dataset.look=looks[i];}
     <p>About text to come.</p>
     <p class="note">Placeholder: a few lines in her own words.</p>
   </section>
-  <section class="view" id="private-gallery"><div class="grid" id="g"></div></section>
+  <section class="view" id="works"><div class="grid" id="g"></div></section>
   <section class="view page" id="contact">
     <p><a href="mailto:arrebeca@gmail.com" style="text-decoration:underline;text-underline-offset:4px">arrebeca@gmail.com</a></p>
   </section>
@@ -88,17 +89,29 @@ document.documentElement.dataset.look=looks[i];}
 </dialog>
 <script>
 {
-const imgs=[
-  ['ath-gin-fizz','Gin Fizz'],
-  ['ath-happy-hour','Happy Hour'],
-  ['ath-watermelon-smash','Watermelon Smash']
-];
+const series={
+  'private-gallery':[
+    ['ath-gin-fizz','Gin Fizz'],
+    ['ath-happy-hour','Happy Hour'],
+    ['ath-watermelon-smash','Watermelon Smash']
+  ],
+  'online-gallery':[
+    ['og-gin-fizz','Gin Fizz'],
+    ['og-happy-hour','Happy Hour'],
+    ['og-watermelon-smash','Watermelon Smash'],
+    ['og-blue-moon','Blue Moon'],
+    ['og-dark-and-stormy','Dark and Stormy']
+  ]
+};
+let imgs=[];
 const $=i=>document.getElementById(i),d=$('d'),t=$('t');let cur=0;
-$('g').innerHTML=imgs.map((m,i)=>`<button data-i="${i}" aria-label="${m[1]}"><img loading="lazy" src="img/${m[0]}-thumb.jpg" srcset="img/${m[0]}-thumb.jpg 600w, img/${m[0]}.jpg 1800w" sizes="(max-width:700px) 100vw, 760px" alt="${m[1]}"><span class="nm">${m[1]}</span></button>`).join('');
-t.innerHTML=imgs.map(m=>`<figure><img loading="lazy" src="img/${m[0]}.jpg" alt="${m[1]}"><figcaption class="nm">${m[1]}</figcaption></figure>`).join('');
-function route(){const h=location.hash.slice(1),v=['about','private-gallery','contact'].includes(h)?h:'home';
+function render(id){imgs=series[id];
+  $('g').innerHTML=imgs.map((m,i)=>`<button data-i="${i}" aria-label="${m[1]}"><img loading="lazy" src="img/${m[0]}-thumb.jpg" srcset="img/${m[0]}-thumb.jpg 600w, img/${m[0]}.jpg 1800w" sizes="(max-width:700px) 100vw, 760px" alt="${m[1]}"><span class="nm">${m[1]}</span></button>`).join('');
+  t.innerHTML=imgs.map(m=>`<figure><img loading="lazy" src="img/${m[0]}.jpg" alt="${m[1]}"><figcaption class="nm">${m[1]}</figcaption></figure>`).join('')}
+function route(){const h=location.hash.slice(1);let v=['about','contact'].includes(h)?h:(Object.hasOwn(series,h)?'works':'home');
+  if(v==='works')render(h);
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id===v));
-  document.querySelectorAll('nav a:not(.logo)').forEach(a=>{if(a.hash==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  document.querySelectorAll('nav a:not(.logo)').forEach(a=>{if(a.hash==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   scrollTo(0,0)}
 addEventListener('hashchange',route);route();
 function go(n,s){cur=(n+imgs.length)%imgs.length;t.children[cur].scrollIntoView({behavior:s?'smooth':'instant',inline:'center',block:'nearest'})}
