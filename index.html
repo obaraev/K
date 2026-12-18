@@ -70,7 +70,7 @@ document.documentElement.dataset.look=looks[i];}
   <a href="#contact">Contact</a>
 </nav>
 <main>
-  <section class="view" id="home"><img id="hero" alt=""><script>{const h=document.getElementById('hero'),p=document.documentElement.dataset.look==='pink';h.src=p?'img/hero-watermelon-smash.jpg':'img/hero-gin-fizz.jpg';h.alt=p?'Close-up of dark green and pink shapes on Watermelon Smash':'Close-up of thick white paint on Gin Fizz'}</script></section>
+  <section class="view" id="home"><img id="hero" alt=""><script>{const h=document.getElementById('hero'),p=document.documentElement.dataset.look==='pink';h.src=p?'img/hero-watermelon-smash.jpg':'img/hero-gin-fizz.jpg';h.style.objectPosition=p?'50% 50%':'50% 100%';h.alt=p?'Close-up of dark green and pink shapes on Watermelon Smash':'Close-up of thick white paint on Gin Fizz'}</script></section>
   <section class="view page" id="about">
     <p>About text to come.</p>
     <p class="note">Placeholder: a few lines in her own words.</p>
